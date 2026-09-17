@@ -1,0 +1,14 @@
+{
+  "image": "/home/ubuntu/PX4PSP/demo/height_maps_final/new_best.pgm",
+  "image_sha256": "d82f568c19d495f34ac56d11f88d491d68fc4007f2470166817c3ae585dc324f",
+  "image_size": [
+    1017,
+    616
+  ],
+  "base": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "adapter": "/root/gpufree-data/fm9g4bv_train/runs/20260917T195417Z_round3_train_18088",
+  "prompt": "观察整张黑白栅格图，找出两个开口向右的 C 形掩体和位于它们之间的一辆俯视坦克。先分别确定三个目标在原图中的最左、最上、最右、最下黑色像素：坦克要连炮管一起框住；掩体要把上下横边和左侧弧边一起框住。排除左侧高墙、四周地图边框及孤立黑点。不要套用训练图里的固定位置，也不要把两个目标框在一起。按照 tank、上方 bunker1、下方 bunker2，直接输出 JSON；坐标为原图宽高 0 到 100 的整数百分比 [左,上,右,下]，不输出说明文字。",
+  "reply": "{\"tank\":[50,30,70,50],\"上方 bunker1\":[50,10,70,30],\"下方 bunker2\":[50,60,70,80]}",
+  "boxes": null,
+  "inference_seconds": 6.01
+}
