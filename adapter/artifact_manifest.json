@@ -33,6 +33,18 @@
     "after_30.jsonl": {
       "bytes": 15521,
       "sha256": "1a3c14937170161c60b9836082089eb195e146a07fbc81531bfd8e7db5aaf96e"
+    },
+    "smoke_success.log": {
+      "bytes": 1934,
+      "sha256": "06d49e271eb1576db83909281c71f51d4df51d7c20159d1139dc4ecfdadf9712"
+    },
+    "smoke_failure.log": {
+      "bytes": 5227,
+      "sha256": "4c14aea119175b5243dced5db7fbb73517cc6be9b8b71cbc688bb0e94ff728da"
+    },
+    "smoke_eval_results.json": {
+      "bytes": 160,
+      "sha256": "71374387893930177f48e025d4a045ee99c1565230e6b77466a4c33293aceeb9"
     }
   }
 }

@@ -1,0 +1,81 @@
+/opt/conda/envs/demo/lib/python3.10/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+self.grid_size:  8
+self.num_queries:  64
+self.embed_dim:  2560
+self.num_heads:  16
+self.adaptive:  True
+self.max_size:  (70, 70)
+self.kv_dim:  1152
+{'Total': 4536017392, 'Trainable': 21109760}
+Loading data...
+max_steps is given, it will override any value given in num_train_epochs
+  0%|          | 0/3 [00:00<?, ?it/s][rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/dataset.py", line 56, in __getitem__
+[rank0]:     ret = preprocess(
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/dataset.py", line 297, in preprocess
+[rank0]:     input_dict = conversation_to_ids(conversations, tokenizer, new_schema, max_length)
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/dataset.py", line 130, in conversation_to_ids
+[rank0]:     ids = torch.from_numpy(np.hstack(input_ids, dtype=np.int32))
+[rank0]:   File "<__array_function__ internals>", line 179, in hstack
+[rank0]: TypeError: _vhstack_dispatcher() got an unexpected keyword argument 'dtype'
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/finetune.py", line 289, in <module>
+[rank0]:     train()
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/finetune.py", line 275, in train
+[rank0]:     trainer.train()
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/transformers/trainer.py", line 1938, in train
+[rank0]:     return inner_training_loop(
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/transformers/trainer.py", line 2236, in _inner_training_loop
+[rank0]:     for step, inputs in enumerate(epoch_iterator):
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/accelerate/data_loader.py", line 552, in __iter__
+[rank0]:     current_batch = next(dataloader_iter)
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 631, in __next__
+[rank0]:     data = self._next_data()
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 675, in _next_data
+[rank0]:     data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in fetch
+[rank0]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank0]:   File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in <listcomp>
+[rank0]:     data = [self.dataset[idx] for idx in possibly_batched_index]
+[rank0]:   File "/root/gpufree-data/fm9g4bv_train/code/dataset.py", line 77, in __getitem__
+[rank0]:     raise RuntimeError(f"Invalid training record at index {i}: {exc}") from exc
+[rank0]: RuntimeError: Invalid training record at index 42: _vhstack_dispatcher() got an unexpected keyword argument 'dtype'
+  0%|          | 0/3 [00:00<?, ?it/s]
+E0917 23:16:41.056000 139687842912064 torch/distributed/elastic/multiprocessing/api.py:826] failed (exitcode: 1) local_rank: 0 (pid: 8885) of binary: /root/gpufree-data/fm9g4bv_train/venv/bin/python
+Traceback (most recent call last):
+  File "/opt/conda/envs/demo/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/demo/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/run.py", line 883, in <module>
+    main()
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/run.py", line 879, in main
+    run(args)
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/run.py", line 870, in run
+    elastic_launch(
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 132, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/opt/conda/envs/demo/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 263, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/root/gpufree-data/fm9g4bv_train/code/finetune.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-09-17_23:16:41
+  host      : gpufree-container
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 8885)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
