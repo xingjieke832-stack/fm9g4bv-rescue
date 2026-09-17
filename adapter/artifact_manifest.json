@@ -1,5 +1,5 @@
 {
-  "run": "20260917T152333Z_train_12213",
+  "run": "20260917T163358Z_round2_train_36701",
   "base_model": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
   "files": {
     "adapter_config.json": {
@@ -8,43 +8,47 @@
     },
     "adapter_model.safetensors": {
       "bytes": 84527104,
-      "sha256": "af51a35a02b636f9c5733aef1a28417d181d842fc5ed000285001dc0fe761250"
+      "sha256": "6132de990e7a1ca3e11c6e14f07384470e77873d8dee076d79a8d8d1c2d5e60b"
     },
     "eval_results.json": {
-      "bytes": 159,
-      "sha256": "bc943a5bc53823307d2a4ff28b3003fa67abc58f4b6a51c9fd0d957acad5d26b"
+      "bytes": 173,
+      "sha256": "f9ecb30a80f4a6b2c785bf0749a0bb617cfe25c8e5131061ac6dc54ca87c53c4"
     },
     "train.log": {
-      "bytes": 7882,
-      "sha256": "d75afafc21b0cde5ee812401bc21dd001280e2ad7a739cbd7615bc70a3c0fc10"
+      "bytes": 7853,
+      "sha256": "d06bd3aa1b36cdfc3a589e270ac341d126186e3a3117a2a23357e6acb21a1af0"
     },
-    "baseline_30.json": {
-      "bytes": 379,
-      "sha256": "1685d993311852d83315693898066488d2bad86e58ad9f0155c0f807eeb5bcca"
+    "before_new11.json": {
+      "bytes": 448,
+      "sha256": "4cfa8f52aa985bbb9d84ed07fe8a2f34c983e6d944945a4ce386c656b10432ac"
     },
-    "baseline_30.jsonl": {
-      "bytes": 16484,
-      "sha256": "e935c62a88bc81869be984504fa113ba72b7c9e7e07794be4348c4cd7b8ab367"
+    "before_new11.jsonl": {
+      "bytes": 5702,
+      "sha256": "ee14a05943a44dd412a3df144fe81d4546e78673b0b8998825a5ee0d07eabefa"
     },
-    "after_30.json": {
-      "bytes": 431,
-      "sha256": "041d39d926299152bce66deb5ec2896365d2604c6b0a647228588e16a6dad5b7"
+    "after_new11.json": {
+      "bytes": 453,
+      "sha256": "5124b41c84e45c18a081feea481daeddda97684e6b8fc453bb08c9e3153fda92"
     },
-    "after_30.jsonl": {
-      "bytes": 15521,
-      "sha256": "1a3c14937170161c60b9836082089eb195e146a07fbc81531bfd8e7db5aaf96e"
+    "after_new11.jsonl": {
+      "bytes": 5699,
+      "sha256": "949e07b8784909d78bc8b0eb9b03d8e3a8a43b2c5b32337d39e4a4635f62e75b"
+    },
+    "after_old30.json": {
+      "bytes": 457,
+      "sha256": "5482625ae09816612e9c50f1ba9f4eeb6845bb7ab1357c103f0fbdd741aca669"
+    },
+    "after_old30.jsonl": {
+      "bytes": 15514,
+      "sha256": "57f92acd9b3b13404cd3f3d59e1abc84ba584578b34ff214309d86abb98c3a6e"
     },
     "smoke_success.log": {
-      "bytes": 1934,
-      "sha256": "06d49e271eb1576db83909281c71f51d4df51d7c20159d1139dc4ecfdadf9712"
-    },
-    "smoke_failure.log": {
-      "bytes": 5227,
-      "sha256": "4c14aea119175b5243dced5db7fbb73517cc6be9b8b71cbc688bb0e94ff728da"
+      "bytes": 2809,
+      "sha256": "a8e82ca10609c5a8a15d89d37176b851ff676f902c935bfe7882aebc53829ebf"
     },
     "smoke_eval_results.json": {
-      "bytes": 160,
-      "sha256": "71374387893930177f48e025d4a045ee99c1565230e6b77466a4c33293aceeb9"
+      "bytes": 175,
+      "sha256": "a45d32b63f7103ac5ec366a2922001e8bd41ddbb3cb17c4db95da53aaf982412"
     }
   }
 }

@@ -2,6 +2,7 @@ import glob
 import json
 import logging
 import os
+from pathlib import Path
 from dataclasses import dataclass, field
 from functools import partial
 from typing import Dict, List, Optional, Union, Literal, Tuple
@@ -15,7 +16,7 @@ from transformers import AutoModel, AutoTokenizer
 from dataset import SupervisedDataset, data_collator
 from trainer import Trainer
 
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
 
 @dataclass
 class ModelArguments:
@@ -232,7 +233,14 @@ def train():
             model = prepare_model_for_kbit_training(
                 model, use_gradient_checkpointing=training_args.gradient_checkpointing
             )
-        model = get_peft_model(model, lora_config)
+        if lora_args.lora_weight_path:
+            adapter_dir = Path(lora_args.lora_weight_path)
+            if not (adapter_dir / "adapter_config.json").is_file() or not (adapter_dir / "adapter_model.safetensors").is_file():
+                raise ValueError(f"LoRA adapter is missing or incomplete: {adapter_dir}")
+            model = PeftModel.from_pretrained(model, str(adapter_dir), is_trainable=True)
+            rank0_print(f"Continuing LoRA training from {adapter_dir}")
+        else:
+            model = get_peft_model(model, lora_config)
         if training_args.gradient_checkpointing:
             model.enable_input_require_grads()
 
