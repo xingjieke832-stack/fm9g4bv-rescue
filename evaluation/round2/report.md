@@ -14,7 +14,7 @@
 - Base model: `/home/ubuntu/PX4PSP/demo/FM9G4B-V`; GPU: NVIDIA L40.
 - Started from the verified round-one adapter `20260917T152333Z_train_12213` (SHA-256 `af51a35a02b636f9c5733aef1a28417d181d842fc5ed000285001dc0fe761250`).
 - Continued BF16 LoRA training of the language attention layers; vision backbone and base language weights remained frozen. Rank 16, alpha 32, batch 1, gradient accumulation 4, initial learning rate 5e-5.
-- Three-step smoke passed. Formal run: `20260917T163358Z_round2_train_36701`, one epoch setting, **22 optimizer steps**, 62.5 seconds trainer runtime. Training loss 0.6089; validation loss 0.5740 on the new validation set. This loss is not directly comparable with round one because the validation data changed.
+- Three-step smoke passed. Formal run: `20260917T163358Z_round2_train_36701`, one epoch setting, **22 optimizer steps**, 62.5 seconds trainer runtime. The trainer reported epoch 0.967 (88 of 91 batch positions under gradient accumulation 4); three remaining positions did not contribute to an optimizer step. Training loss 0.6089; validation loss 0.5740 on the new validation set. This loss is not directly comparable with round one because the validation data changed.
 - New adapter and evaluation results were verified. The mirror's second-round training script deleted itself after success. After the worker exited, GPU memory was 100 MiB used and 45,358 MiB free. No active training was interrupted or cleared mid-epoch.
 
 ## Same-image comparisons
@@ -33,4 +33,5 @@ All 41 outputs remained parseable JSON. Mean IoU improved on 9/11 new images and
 - Mirror run: `/root/gpufree-data/fm9g4bv_train/runs/20260917T163358Z_round2_train_36701/`.
 - Verified local backup: `model_transfer/20260917T163358Z_round2_train_36701/`.
 - New adapter size: 84,527,104 bytes. SHA-256: `6132de990e7a1ca3e11c6e14f07384470e77873d8dee076d79a8d8d1c2d5e60b`.
-- Round-one adapter remains in its original mirror directory and local backup. The round-two adapter is a candidate for deployment after compatibility checks in the target mirror and a real-input test. UAV/UGV application integration has not yet been changed.
+- Private GitHub repository `https://github.com/xzj666467/fm9g4bv-rescue` was verified private and updated to commit `8567b78f92d8f13bc4d523afee8e88d48f2d0cff`. Its default `adapter/` now contains the round-two adapter. The round-one adapter remains in its original mirror directory, local backup, and Git commit `3de383ee6994d507894a2a09852d3ed150d7f712`.
+- The round-two adapter is a candidate for deployment after compatibility checks in the target mirror and a real-input test. UAV/UGV application integration has not yet been changed.
