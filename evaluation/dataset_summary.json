@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "train": 100,
+    "val": 5,
+    "test": 30
+  },
+  "original_count": 55,
+  "train_original_count": 20,
+  "derived_shift_count": 80,
+  "dense_panels_in_training": 0,
+  "class_counts": {
+    "tank": 135,
+    "bunker": 270
+  },
+  "format": "normalized_xyxy_percent_integer",
+  "prompt": "<image>\n请识别黑白栅格图中的坦克和上下两个 bunker。按 tank、bunker1、bunker2 的顺序，仅输出 JSON，坐标为相对于图片宽高的整数百分比边界框 [左,上,右,下]。",
+  "caveat": "Contact-sheet synthetic panels with near duplicates; shifted images derive from 20 originals and are not independent captures. Draft boxes need further human review. Dense 110x70 panels are excluded from training. This is not an independent real-flight evaluation."
+}

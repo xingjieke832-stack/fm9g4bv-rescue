@@ -1,0 +1,38 @@
+{
+  "run": "20260917T152333Z_train_12213",
+  "base_model": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "files": {
+    "adapter_config.json": {
+      "bytes": 885,
+      "sha256": "f6d7eb3a362ad0531b39fd91822a25ff83fc7915e551c2c9f1bb6788719df893"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 84527104,
+      "sha256": "af51a35a02b636f9c5733aef1a28417d181d842fc5ed000285001dc0fe761250"
+    },
+    "eval_results.json": {
+      "bytes": 159,
+      "sha256": "bc943a5bc53823307d2a4ff28b3003fa67abc58f4b6a51c9fd0d957acad5d26b"
+    },
+    "train.log": {
+      "bytes": 7882,
+      "sha256": "d75afafc21b0cde5ee812401bc21dd001280e2ad7a739cbd7615bc70a3c0fc10"
+    },
+    "baseline_30.json": {
+      "bytes": 379,
+      "sha256": "1685d993311852d83315693898066488d2bad86e58ad9f0155c0f807eeb5bcca"
+    },
+    "baseline_30.jsonl": {
+      "bytes": 16484,
+      "sha256": "e935c62a88bc81869be984504fa113ba72b7c9e7e07794be4348c4cd7b8ab367"
+    },
+    "after_30.json": {
+      "bytes": 431,
+      "sha256": "041d39d926299152bce66deb5ec2896365d2604c6b0a647228588e16a6dad5b7"
+    },
+    "after_30.jsonl": {
+      "bytes": 15521,
+      "sha256": "1a3c14937170161c60b9836082089eb195e146a07fbc81531bfd8e7db5aaf96e"
+    }
+  }
+}

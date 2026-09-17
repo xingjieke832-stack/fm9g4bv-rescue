@@ -1,0 +1,8 @@
+{
+  "base_model_name": "FM9G4B-V",
+  "source_path": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "files": {
+    "config.json": "726df8d510a6650b19a7b08b6ddb62bc547b173471ece63efc1d0e79942f5400",
+    "pytorch_model.bin": "8e8f58b9e1c1bc8fed578e7772204565cc4caa48e363983bb7e86db72430faa8"
+  }
+}
