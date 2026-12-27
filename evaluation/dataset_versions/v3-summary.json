@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "train": 96,
+    "val": 18,
+    "test_new": 11,
+    "regression_v1": 30
+  },
+  "unique_original_images": 155,
+  "recovered_ids": [
+    "0377",
+    "0404",
+    "0412",
+    "0432",
+    "0437"
+  ],
+  "recovery_rule": "previously excluded left-position images, one tank + two blue boxes, correct center order, zero 2D box collision, complete C-shape pixel check, visual review of contact sheets",
+  "excluded_real_map_sha256": "d82f568c19d495f34ac56d11f88d491d68fc4007f2470166817c3ae585dc324f",
+  "limitations": "Recovered images are generated variants of the same template; labels come from colored boxes and visual review, not independent real captures. Old held-out sets are unchanged."
+}

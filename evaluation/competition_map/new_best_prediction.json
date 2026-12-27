@@ -1,0 +1,32 @@
+{
+  "image": "/home/ubuntu/PX4PSP/demo/height_maps_final/new_best.pgm",
+  "image_sha256": "d82f568c19d495f34ac56d11f88d491d68fc4007f2470166817c3ae585dc324f",
+  "image_size": [
+    1017,
+    616
+  ],
+  "base": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "adapter": "/root/gpufree-data/fm9g4bv_train/runs/20260917T163358Z_round2_train_36701",
+  "reply": "{\"tank\":[59,40,76,68],\"bunker1\":[52,10,73,45],\"bunker2\":[53,62,74,90]}",
+  "boxes": {
+    "tank": [
+      59,
+      40,
+      76,
+      68
+    ],
+    "bunker1": [
+      52,
+      10,
+      73,
+      45
+    ],
+    "bunker2": [
+      53,
+      62,
+      74,
+      90
+    ]
+  },
+  "inference_seconds": 5.74
+}

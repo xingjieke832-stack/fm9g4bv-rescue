@@ -1,0 +1,13 @@
+{
+  "model": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "adapter": "/root/gpufree-data/fm9g4bv_train/runs/20260917T195417Z_round3_train_18088",
+  "data": "/root/gpufree-data/fm9g4bv_train/data/rescue_v3/val.json",
+  "prompt_file": "/root/gpufree-data/fm9g4bv_train/validation/20260918_round3/prompt_geometry.txt",
+  "count": 18,
+  "parse_count": 18,
+  "parse_rate": 1.0,
+  "mean_iou_all": 0.4713555555555556,
+  "mean_iou_parsed": 0.4713555555555556,
+  "mean_center_error_percent_points_parsed": 6.377777777777778,
+  "mean_seconds": 4.855555555555555
+}

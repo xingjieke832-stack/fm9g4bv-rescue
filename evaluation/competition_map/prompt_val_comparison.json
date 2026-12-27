@@ -1,0 +1,9 @@
+{
+  "count": 18,
+  "old_mean_iou": 0.6075962962962962,
+  "geometry_mean_iou": 0.4713555555555556,
+  "old_center_error": 3.9309259259259255,
+  "geometry_center_error": 6.377777777777778,
+  "old_parse_rate": 1.0,
+  "geometry_parse_rate": 1.0
+}

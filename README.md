@@ -1,6 +1,18 @@
-# FM9G4B-V rescue grid adapter
+# FM9G4B-V 无人搜救栅格目标识别
 
-This private repository stores a trained **LoRA adapter**, its training code, and evaluation evidence for locating one tank and two bunkers in monochrome grid images. It does **not** contain the 9 GB FM9G4B-V base model. The adapter alone cannot run.
+2026 无人系统具身智能算法挑战赛相关九格多模态 LoRA 训练、黑白栅格框识别与评估项目。保留训练入口、训练日志、权重、模型校验值和三轮实验记录。
+
+- [比赛流程与接口](docs/COMPETITION.md)
+- [历史比赛镜像地图验证](evaluation/competition_map/README.md)
+- [RGB 图像识别实验](https://github.com/xingjieke832-stack/fm9g4bv-rgb-training)
+
+当前默认第 2 轮 adapter，第三轮作为候选；两者均尚未达到比赛镜像实际栅格定位验收。以下原项目说明保留详细复现记录。
+
+---
+
+## FM9G4B-V rescue grid adapter
+
+This repository stores a trained **LoRA adapter**, its training code, and evaluation evidence for locating one tank and two bunkers in monochrome grid images. It does **not** contain the 9 GB FM9G4B-V base model. The adapter alone cannot run.
 
 ## Trained artifact
 

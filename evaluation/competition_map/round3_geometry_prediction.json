@@ -1,0 +1,33 @@
+{
+  "image": "/home/ubuntu/PX4PSP/demo/height_maps_final/new_best.pgm",
+  "image_sha256": "d82f568c19d495f34ac56d11f88d491d68fc4007f2470166817c3ae585dc324f",
+  "image_size": [
+    1017,
+    616
+  ],
+  "base": "/home/ubuntu/PX4PSP/demo/FM9G4B-V",
+  "adapter": "/root/gpufree-data/fm9g4bv_train/runs/20260917T195417Z_round3_train_18088",
+  "prompt": "请在整张黑白栅格图中准确定位一辆俯视坦克和上下两个 C 形 bunker。tank 是有车身和炮管的黑色目标，边界框须包含炮管；bunker 的边界框须包含完整的 C 形黑色轮廓。左侧高墙、外框和零散噪点不是目标。以图中真实黑色轮廓为准紧贴目标画框，不要凭常见位置猜坐标。上方 C 形为 bunker1，下方 C 形为 bunker2。仅输出 JSON，键为 tank、bunker1、bunker2；每个值是相对整张原图宽高的整数百分比边界框 [左,上,右,下]。",
+  "reply": "{\"tank\":[50,41,67,62],\"bunker1\":[53,20,73,45],\"bunker2\":[53,65,73,90]}",
+  "boxes": {
+    "tank": [
+      50,
+      41,
+      67,
+      62
+    ],
+    "bunker1": [
+      53,
+      20,
+      73,
+      45
+    ],
+    "bunker2": [
+      53,
+      65,
+      73,
+      90
+    ]
+  },
+  "inference_seconds": 5.64
+}
