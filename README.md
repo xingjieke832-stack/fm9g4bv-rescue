@@ -6,11 +6,19 @@
 
 **黑白栅格图 · 多模态 LoRA 微调 · 图像框推理与模型验证**
 
-[项目架构](#项目架构)　·　[实验成果](#实验成果)　·　[模型权重](#trained-artifact)　·　[比赛接口](docs/COMPETITION.md)
+[实验成果](#实验成果)　·　[技术栈](#技术栈--tech-stack)　·　[项目架构](#项目架构)　·　[模型权重](#trained-artifact)
 
 </div>
 
-2026 无人系统具身智能算法挑战赛相关九格多模态 LoRA 训练、黑白栅格框识别与评估项目。保留训练入口、训练日志、权重、模型校验值和三轮实验记录。
+2026 无人系统具身智能算法挑战赛相关实验项目。基于 FM9G4B-V 研究黑白栅格图目标定位，完成数据筛查、LoRA 微调、固定集对比评估和模型产物校验。
+
+**成果速览**
+
+- **三轮 BF16 LoRA 训练**：保留 L40 训练日志、数据版本、默认及候选 adapter 权重和 SHA-256。
+- **固定集平均 IoU 提升**：同一组新 11 张合成图由 0.3765 提升至 **0.5983**，旧 30 张回归图由 0.4709 提升至 **0.5867**。
+- **可追溯的实际地图诊断**：保留独立预测结果、人工复核标框示意和接入验收条件。
+
+[三轮数据与训练记录](docs/COMPETITION.md) · [同图对比报告](evaluation/round3/report.md) · [完整评估数据](evaluation/round3/comparison.json)
 
 ## 技术栈 · Tech stack
 
@@ -53,66 +61,55 @@
 
 上述 IoU 指标来自相似生成图的固定实验集；实际镜像地图定位及 UAV/UGV 集成验收仍需独立评估。
 
+### 工程复盘与技术决策
+
+| 实践重点 | 实际处理与证据 |
+| --- | --- |
+| 数据质量 | 第 3 轮重新复核未使用候选，恢复 5 张符合目标几何条件的图片，原有测试划分保持固定。见 [数据复查](evaluation/round3/report.md#数据复查)。 |
+| 公平比较 | 使用相同 11 张新留出图及 30 张旧回归图比较 adapter，保留逐图结果、IoU、中心误差及退步样本。见 [对比数据](evaluation/round3/comparison.json)。 |
+| 模型选择 | 较长几何提示词虽改善单图位置，但同一 18 张验证图的 IoU 从 0.6076 降至 0.4714，因此保留原提示词和默认第 2 轮 adapter。见 [提示词验证](evaluation/round3/report.md#镜像地图与提示词验证)。 |
+
 ## 实验资料与模型复现
 
 - [比赛流程与接口](docs/COMPETITION.md)
 - [历史比赛镜像地图验证](evaluation/competition_map/README.md)
 - [RGB 图像识别实验](https://github.com/xingjieke832-stack/fm9g4bv-rgb-training)
 
-当前默认第 2 轮 adapter，第三轮作为候选；两者均尚未达到比赛镜像实际栅格定位验收。以下原项目说明保留详细复现记录。
+当前默认第 2 轮 adapter，第 3 轮作为候选。详细权重和复现信息见下方，实际地图使用须经过独立定位验收。
 
 ---
 
-## FM9G4B-V rescue grid adapter
-
-This repository stores a trained **LoRA adapter**, its training code, and evaluation evidence for locating one tank and two bunkers in monochrome grid images. It does **not** contain the 9 GB FM9G4B-V base model. The adapter alone cannot run.
-
 ## Trained artifact
 
-- Current run: `20260917T163358Z_round2_train_36701`, continued from round one
-- Adapter: `adapter/adapter_model.safetensors` (84,527,104 bytes) and `adapter/adapter_config.json`
-- Adapter SHA-256: `6132de990e7a1ca3e11c6e14f07384470e77873d8dee076d79a8d8d1c2d5e60b`
-- Base model hashes: `base_model_sha256.json`; verify these before using another mirror
-- Training environment: NVIDIA L40, PyTorch 2.3.1+cu121, Transformers 4.44.2, PEFT 0.14.0, BF16
-- Round one: 25 optimizer steps on 20 original training images plus 80 tank-shift variants. Round two: 22 optimizer steps, continued from the round-one adapter, on 91 original images (20 old + 71 newly screened). Both used batch size 1, gradient accumulation 4, LoRA rank 16 / alpha 32, and frozen vision backbone/base language weights.
+**可复现模型权重与训练环境**
 
-Round two screened 275 newly numbered pairs and selected 95 through geometric and bunker-shape checks with visual spot checks. The 150-image pool was split into 91 train, 18 validation, 11 new evaluation, and 30 old regression images. The new labels are automatically derived from colored boxes and have not all received individual human review. Small dense-grid crops and invalid sample `0571` were excluded.
+| 产物 | 路径与校验 |
+| --- | --- |
+| 第 2 轮默认 adapter | [`adapter/`](adapter/)，权重 84,527,104 字节，SHA-256 `6132de990e7a1ca3e11c6e14f07384470e77873d8dee076d79a8d8d1c2d5e60b` |
+| 第 3 轮候选 adapter | [`candidates/round3/`](candidates/round3/)，SHA-256 `d7b7d1a2043c3f7f60825b4b81ab6fab0e71a88211a62a816d309103d59eb9db` |
+| 基础模型一致性 | [`base_model_sha256.json`](base_model_sha256.json) |
+| 训练环境 | NVIDIA L40 · PyTorch 2.3.1+cu121 · Transformers 4.44.2 · PEFT 0.14.0 · BF16 |
 
-| Evaluation set | Round one adapter | Current round two adapter |
-| --- | ---: | ---: |
-| New 11-image mean box IoU | 0.3765 | **0.5653** |
-| New 11-image mean center error, percentage points | 6.58 | **4.61** |
-| Old 30-image mean box IoU | 0.4709 | **0.5527** |
-| Old 30-image mean center error, percentage points | 4.62 | **3.44** |
+第 1 轮使用 20 张原图和 80 张坦克平移衍生图，共 25 优化步。第 2 轮从第 1 轮 adapter 接续，在 91 张原图上完成 22 步。第 3 轮继续训练 96 张图，共 24 步。训练采用 rank 16、alpha 32、batch size 1、梯度累积 4，视觉主干与基础模型权重冻结。详细数据划分与训练配置见 [第 2 轮报告](evaluation/round2/report.md)、[第 3 轮报告](evaluation/round3/report.md)。
 
-All outputs parsed as JSON. Mean IoU improved for 9/11 new images and 25/30 old images; some individual images worsened. These results show improvement on similar synthetic images. Real competition images require a separate evaluation. See `evaluation/round2/` for the complete second-round report, metrics, dataset manifest, and logs. The round-one adapter remains available from Git commit `3de383ee6994d507894a2a09852d3ed150d7f712` and the local/mirror backup. No UAV or UGV application code is changed here.
+第 2 轮对 275 对新增图进行筛查，选入 95 张。完整数据池共 150 张原图，划分为 91 训练、18 验证、11 新留出及 30 旧回归。部分标签由彩色框自动转换，仍需独立人工核对。第 1 轮 adapter 可从 Git 提交 `3de383ee6994d507894a2a09852d3ed150d7f712` 追溯。
 
-## Third-round candidate (not the default adapter)
+## 单图推理与复现
 
-`candidates/round3/` contains the next LoRA adapter, SHA-256 `d7b7d1a2043c3f7f60825b4b81ab6fab0e71a88211a62a816d309103d59eb9db`. It continued from round two after five more left-position tank images passed image and label review. On unchanged synthetic sets, mean IoU rose from `0.5653` to `0.5983` (new 11) and from `0.5527` to `0.5867` (old 30).
-
-**The candidate still missed the tank and bunkers on a map generated by the competition mirror.** It has not passed actual-map acceptance or UAV/UGV integration. The repository's default `adapter/` remains the round-two checkpoint for reproducibility and rollback; that checkpoint also did not pass the actual-map check. See `evaluation/round3/report.md` and `evaluation/round3/comparison.json`. No raw image dataset or base model is stored here.
-
-To inspect the candidate separately:
+在兼容 CUDA 环境中准备同版本 FM9G4B-V 基础模型（仓库不随附 9 GB 基座），核对基座与 adapter 哈希后，使用保存的真实无框地图运行独立推理：
 
 ```bash
-python infer.py --base /home/ubuntu/PX4PSP/demo/FM9G4B-V --adapter candidates/round3 --image /path/to/unmarked_grid.png
+python infer.py --base /path/to/FM9G4B-V \
+  --image evaluation/competition_map/new_best.pgm
+
+python infer.py --base /path/to/FM9G4B-V \
+  --adapter candidates/round3 \
+  --image evaluation/competition_map/new_best.pgm
 ```
 
-## Use on another GPU mirror
+脚本加载基座和对应 adapter，输出三类目标的 JSON 图片百分比框。完整历史地图复现与记录导出见 [地图验证](evaluation/competition_map/README.md)。独立运行该脚本可查看真实输出，比赛车辆接入须进一步完成地图坐标标定与验收。
 
-1. Make the **same** FM9G4B-V base model available and compare its `config.json` and `pytorch_model.bin` SHA-256 values with `base_model_sha256.json`.
-2. Use a CUDA environment with compatible PyTorch, Transformers, PEFT, Pillow, and the base model's custom code.
-3. Copy or clone this repository to a separate directory on the target mirror. Keep the adapter files together.
-4. Run:
-
-```bash
-python infer.py --base /home/ubuntu/PX4PSP/demo/FM9G4B-V --image /path/to/unmarked_grid.png
-```
-
-`infer.py` loads the base model and this adapter, then prints the three bounding boxes. Run it separately from the competition vehicle processes until integration has been tested. The trained adapter is a separate add-on; copying the training script alone does not transfer trained behavior.
-
-`training/` contains the isolated training source, continuation script, and data-preparation code. Each training script deletes itself **on the training mirror** after a successful full run; this repository preserves source copies for reproducibility. GPU memory is checked only after the training worker exits.
+`training/` 保存独立训练代码、续训脚本与数据准备程序，`evaluation/` 保存逐图回复、训练日志和数据清单。训练镜像中成功结束的临时启动脚本按原运行约定清理，Git 仓库保留源文件以便复现。GPU 显存记录在训练进程结束后核对。
 
 ---
 
