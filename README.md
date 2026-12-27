@@ -1,6 +1,59 @@
+<div align="center">
+
+<img src="assets/project-hero.svg" alt="FM9G4B-V Grid · rescue grid detection and LoRA" width="100%" />
+
 # FM9G4B-V 无人搜救栅格目标识别
 
+**黑白栅格图 · 多模态 LoRA 微调 · 图像框推理与模型验证**
+
+[项目架构](#项目架构)　·　[实验成果](#实验成果)　·　[模型权重](#trained-artifact)　·　[比赛接口](docs/COMPETITION.md)
+
+</div>
+
 2026 无人系统具身智能算法挑战赛相关九格多模态 LoRA 训练、黑白栅格框识别与评估项目。保留训练入口、训练日志、权重、模型校验值和三轮实验记录。
+
+## 技术栈 · Tech stack
+
+![FM9G4B-V](assets/badges/fm9g4b-v.svg) ![PyTorch](assets/badges/pytorch.svg) ![Transformers](assets/badges/transformers.svg) ![PEFT](assets/badges/peft.svg) ![LoRA](assets/badges/lora.svg) ![BF16](assets/badges/bf16.svg) ![CUDA](assets/badges/cuda.svg)
+
+![Python](assets/badges/python.svg) ![Pillow](assets/badges/pillow.svg) ![JSON](assets/badges/json.svg) ![Bounding Box](assets/badges/bounding-box.svg) ![IoU](assets/badges/iou.svg) ![SHA-256](assets/badges/sha256.svg)
+
+**比赛相关上下游技术**
+
+![Occupancy Grid](assets/badges/occupancy-grid.svg) ![FAST-LIO](assets/badges/fast-lio.svg)
+
+## 项目架构
+
+<p align="center"><img src="assets/architecture.svg" alt="独立栅格实验架构：无框输入、标签检查、FM9G4B-V LoRA、adapter、JSON 推理、固定集评估与实际地图校验" width="100%" /></p>
+
+在官方点云投影得到的二维地图上研究独立目标识别，用图片宽高整数百分比框表示一个 `tank` 和上下两个 `bunker`。比赛系统的坐标转换及控制接入流程见 [比赛流程与接口](docs/COMPETITION.md)。
+
+## 实验成果
+
+| 已完成成果 | 可核对记录 |
+| --- | --- |
+| **三轮 BF16 LoRA 实验** | L40 训练日志、数据统计与验证记录完整保留 |
+| **固定集平均 IoU 持续提升** | 新 11 张由 0.3765 提高至 0.5983，旧 30 张由 0.4709 提高至 0.5867 |
+| **模型产物校验** | 第 2 轮默认 adapter 和第 3 轮候选，各含 84,527,104 字节权重及 SHA-256 |
+| **实际地图离线诊断** | 历史镜像原图、预测 JSON 与叠框验证记录 |
+
+<p align="center"><img src="assets/experiment-results.svg" alt="两组保持不变的合成回归图上三轮模型平均 IoU 变化" width="100%" /></p>
+
+### 栅格地图展示
+
+<p align="center"><img src="assets/manual-map-annotation.png" alt="历史实际生成栅格地图：一个 tank 与上下两个 bunker 的人工复核标框" width="100%" /><br><sub>实际生成栅格地图 · 人工复核标注示意</sub></p>
+
+[标框坐标和原图来源](assets/manual-map-annotation.json) · [完整历史镜像验证记录](evaluation/competition_map/README.md)
+
+### 模型预测精选样本
+
+<p align="center"><img src="assets/round3-sample-0096.png" alt="第三轮旧 30 张回归集精选样本 0096 的真实模型预测框，三框平均 IoU 0.723" width="100%" /><br><sub>第 3 轮 · 旧回归集精选样本 0096 · 使用原始预测坐标绘制</sub></p>
+
+[样本评估记录](assets/round3-sample-0096.json) · [逐图预测](evaluation/round3/after_old30.jsonl) · [全量回归结果](evaluation/round3/comparison.json)
+
+上述 IoU 指标来自相似生成图的固定实验集；实际镜像地图定位及 UAV/UGV 集成验收仍需独立评估。
+
+## 实验资料与模型复现
 
 - [比赛流程与接口](docs/COMPETITION.md)
 - [历史比赛镜像地图验证](evaluation/competition_map/README.md)
@@ -60,3 +113,7 @@ python infer.py --base /home/ubuntu/PX4PSP/demo/FM9G4B-V --image /path/to/unmark
 `infer.py` loads the base model and this adapter, then prints the three bounding boxes. Run it separately from the competition vehicle processes until integration has been tested. The trained adapter is a separate add-on; copying the training script alone does not transfer trained behavior.
 
 `training/` contains the isolated training source, continuation script, and data-preparation code. Each training script deletes itself **on the training mirror** after a successful full run; this repository preserves source copies for reproducibility. GPU memory is checked only after the training worker exits.
+
+---
+
+<p align="center"><sub><a href="https://github.com/xingjieke832-stack">xiaoxin · 项目作品集</a>　·　<a href="assets/badges/ATTRIBUTION.md">徽章来源</a></sub></p>

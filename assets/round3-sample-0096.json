@@ -1,0 +1,61 @@
+{
+  "id": "0096",
+  "set": "round3 old30 synthetic regression (selected sample)",
+  "source_image_sha256": "2e02531fbe06c57b803a2a8cdf24c25104a45abd03e0e957072c58cb38541f03",
+  "predicted_boxes_percent": {
+    "tank": [
+      58,
+      40,
+      76,
+      59
+    ],
+    "bunker1": [
+      52,
+      8,
+      70,
+      36
+    ],
+    "bunker2": [
+      53,
+      62,
+      71,
+      91
+    ]
+  },
+  "reference_boxes_percent": {
+    "tank": [
+      60,
+      43,
+      76,
+      60
+    ],
+    "bunker1": [
+      54,
+      9,
+      68,
+      37
+    ],
+    "bunker2": [
+      54,
+      64,
+      68,
+      91
+    ]
+  },
+  "scores": {
+    "tank": {
+      "iou": 0.7151,
+      "center_error_percent_points": 2.24
+    },
+    "bunker1": {
+      "iou": 0.7297,
+      "center_error_percent_points": 1.0
+    },
+    "bunker2": {
+      "iou": 0.7241,
+      "center_error_percent_points": 1.41
+    }
+  },
+  "mean_iou": 0.7229666666666666,
+  "record": "evaluation/round3/after_old30.jsonl"
+}

@@ -1,0 +1,49 @@
+{
+  "source": "evaluation/competition_map/new_best.pgm.png",
+  "source_sha256": "fda08f586a300cab7cbca2caddc7af426563087b546201174349f01ba55b05fc",
+  "image_size": [
+    1017,
+    616
+  ],
+  "type": "manual annotation illustration with connected-component extent verification; not model inference or independent ground truth",
+  "connected_component_bounds_xyxy_pixels": {
+    "bunker1": [
+      464,
+      77,
+      645,
+      209
+    ],
+    "tank": [
+      447,
+      248,
+      645,
+      347
+    ],
+    "bunker2": [
+      532,
+      349,
+      713,
+      482
+    ]
+  },
+  "annotation_boxes_xyxy_pixels": {
+    "bunker1": [
+      459,
+      72,
+      650,
+      214
+    ],
+    "tank": [
+      442,
+      243,
+      650,
+      348
+    ],
+    "bunker2": [
+      527,
+      349,
+      718,
+      487
+    ]
+  }
+}
